@@ -101,25 +101,34 @@ h2 {
   padding-left: 10px;
 }
 
+
 .videos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
 }
 
 .card {
-  background: #1b1b1b;
-  border-radius: 10px;
-  padding: 12px;
+  background: rgba(10, 20, 40, 0.92);
+  border-radius: 12px;
+  padding: 15px;
+  width: 100%;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
 }
 
 .card iframe {
+  display: block;
   width: 100%;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 16 / 9;
+  height: auto;
   border: 0;
   border-radius: 8px;
 }
 
+@media (max-width: 650px) {
+  .videos {
+    grid-template-columns: 1fr;
+  }
 .card p { color: #aaa; font-size: 13px; }
 
 .about {
