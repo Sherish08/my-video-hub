@@ -1,12 +1,41 @@
 
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+
   <url>
     <loc>https://sherish08.github.io/my-video-hub/</loc>
   </url>
+
   <url>
-    <loc>https://sherish08.github.io/my-video-hub/about.html</loc>
+    <loc>https://sherish08.github.io/my-video-hub/video1.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/H5VfIhDRTso/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Find Nature to Heal</video:title>
+      <video:description>Reconnect with the beauty of nature through peaceful views of trees, gentle sunlight, and the calming atmosphere of the natural world.</video:description>
+      <video:player_loc allow_embed="yes">https://www.youtube.com/embed/H5VfIhDRTso</video:player_loc>
+    </video:video>
   </url>
+
   <url>
-    <loc>https://sherish08.github.io/my-video-hub/privacy.html</loc>
+    <loc>https://sherish08.github.io/my-video-hub/video2.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/dytlGAgdjI0/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Protect Nature</video:title>
+      <video:description>Nature is our lifeline. Every tree, forest, mountain, and living organism plays an important role in sustaining life on Earth.</video:description>
+      <video:player_loc allow_embed="yes">https://www.youtube.com/embed/dytlGAgdjI0</video:player_loc>
+    </video:video>
   </url>
+
+  <url>
+    <loc>https://sherish08.github.io/my-video-hub/video3.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/HX_Jff8pYm0/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>My Video #3</video:title>
+      <video:description>Climate change is changing everything around us. Our environment, our communities, and our future are already being affected. But the future is still in our hands.</video:description>
+      <video:player_loc allow_embed="yes">https://www.youtube.com/embed/HX_Jff8pYm0</video:player_loc>
+    </video:video>
+  </url>
+
 </urlset>
+
