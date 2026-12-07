@@ -104,13 +104,19 @@ h2 {
   box-shadow: 0 5px 20px rgba(0,0,0,.35);
 }
 
-.card iframe {
+.card .video-thumbnail {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  height: auto;
-  border: 0;
+  overflow: hidden;
   border-radius: 8px;
+}
+
+.card .video-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .card p {
@@ -177,8 +183,10 @@ footer a {
 <section class="videos" id="videoList">
 
   <article class="card">
-    <iframe src="https://www.youtube.com/embed/H5VfIhDRTso"
-      title="Find Nature to Heal" loading="lazy" allowfullscreen></iframe>
+    <a class="video-thumbnail" href="video1.html" aria-label="Watch Find Nature to Heal">
+      <img src="https://img.youtube.com/vi/H5VfIhDRTso/hqdefault.jpg"
+           alt="Find Nature to Heal video thumbnail">
+    </a>
     <div class="video-description">
       <h3>Find Nature to Heal</h3>
       <p>Reconnect with the beauty of nature through peaceful views of trees, gentle sunlight, and the calming atmosphere of the natural world.</p>
@@ -189,8 +197,10 @@ footer a {
   </article>
 
   <article class="card">
-    <iframe src="https://www.youtube.com/embed/dytlGAgdjI0"
-      title="Protect Nature" loading="lazy" allowfullscreen></iframe>
+    <a class="video-thumbnail" href="video2.html" aria-label="Watch Protect Nature">
+      <img src="https://img.youtube.com/vi/dytlGAgdjI0/hqdefault.jpg"
+           alt="Protect Nature video thumbnail">
+    </a>
     <div class="video-description">
       <h3>Protect Nature</h3>
       <p>Nature is our lifeline. Every tree, forest, mountain, and living organism plays an important role in sustaining life on Earth.</p>
@@ -202,8 +212,10 @@ footer a {
   </article>
 
   <article class="card">
-    <iframe src="https://www.youtube.com/embed/HX_Jff8pYm0"
-      title="My Video #3" loading="lazy" allowfullscreen></iframe>
+    <a class="video-thumbnail" href="video3.html" aria-label="Watch My Video 3">
+      <img src="https://img.youtube.com/vi/HX_Jff8pYm0/hqdefault.jpg"
+           alt="My Video 3 video thumbnail">
+    </a>
     <div class="video-description">
       <h3>My Video #3</h3>
       <p>Climate change is changing everything around us. Our environment, our communities, and our future are already being affected. But the future is still in our hands.</p>
