@@ -2,12 +2,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6628259530549495"
-     crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6628259530549495" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore environmental videos about nature, climate change, and protecting our planet. Learn, discover, and take action with The Melting Point.">
+<meta name="theme-color" content="#06152e">
+<link rel="canonical" href="https://sherish08.github.io/my-video-hub/">
 <title>The Melting Point | Environmental Videos</title>
-  <meta name="description" content="Explore environmental videos about nature, climate change, and protecting our planet. Learn, discover, and take action with The Melting Point.">
+
 <style>
 * { box-sizing: border-box; }
 
@@ -21,15 +23,11 @@ body {
   min-height: 100vh;
   background-color: #06152e;
   background-image:
-    linear-gradient(
-      rgba(3, 12, 30, 0.45),
-      rgba(3, 12, 30, 0.60)
-    ),
+    linear-gradient(rgba(3,12,30,.45),rgba(3,12,30,.60)),
     url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1920&q=85");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
-  background-attachment: scroll;
   color: white;
   font-family: Arial, sans-serif;
 }
@@ -68,7 +66,7 @@ nav a:hover { color: #ff333b; }
 .hero h1 { font-size: 34px; }
 .hero h1 span { color: #ff333b; }
 
-.subscribe {
+.subscribe, .watch {
   display: inline-block;
   background: #ff333b;
   color: white;
@@ -79,19 +77,9 @@ nav a:hover { color: #ff333b; }
 }
 
 main {
- max-width: 1400px;
+  max-width: 1400px;
   margin: auto;
   padding: 25px 15px;
-}
-
-.search {
-  width: 100%;
-  padding: 14px;
-  background: #222;
-  color: white;
-  border: 1px solid #444;
-  border-radius: 5px;
-  margin-bottom: 25px;
 }
 
 h2 {
@@ -99,7 +87,6 @@ h2 {
   border-left: 4px solid #ff333b;
   padding-left: 10px;
 }
-
 
 .videos {
   display: grid;
@@ -110,11 +97,11 @@ h2 {
 }
 
 .card {
-  background: rgba(10, 20, 40, 0.92);
+  background: rgba(10,20,40,.92);
   border-radius: 12px;
   padding: 15px;
   width: 100%;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 5px 20px rgba(0,0,0,.35);
 }
 
 .card iframe {
@@ -126,14 +113,17 @@ h2 {
   border-radius: 8px;
 }
 
-@media (max-width: 650px) {
-  .videos {
-    grid-template-columns: 1fr;
-  }
-
 .card p {
-  color: #aaa;
-  font-size: 13px;
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.card h3 { color: white; }
+
+.watch {
+  margin-top: 8px;
+  padding: 10px 18px;
 }
 
 .about {
@@ -151,7 +141,16 @@ footer {
   margin-top: 40px;
 }
 
-footer a { color: #ff333b; }
+footer a {
+  color: #ff333b;
+  margin: 0 8px;
+}
+
+@media (max-width: 650px) {
+  .videos { grid-template-columns: 1fr; }
+  header { justify-content: center; gap: 12px; }
+  .hero h1 { font-size: 27px; }
+}
 </style>
 </head>
 
@@ -167,60 +166,70 @@ footer a { color: #ff333b; }
 </header>
 
 <section class="hero" id="home">
- <h1>Explore. <span>Learn.</span> Protect Our Planet.</h1>
+  <h1>Explore. <span>Learn.</span> Protect Our Planet.</h1>
   <p>Discover inspiring videos about nature, environmental protection, and climate change. Learn how we can work together to protect our planet and build a sustainable future.</p>
-  <a class="subscribe"
-     href="https://www.youtube.com/@themeltingpoint-g8k"
-     target="_blank" rel="noopener">
-     Subscribe on YouTube
-    |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="contact.html">Contact</a>
-  </a>
+  <a class="subscribe" href="https://www.youtube.com/@themeltingpoint-g8k" target="_blank" rel="noopener">Subscribe on YouTube</a>
 </section>
 
 <main>
+<h2 id="videos">Our Environmental Videos</h2>
 
-<div class="videos" id="videoList">
+<section class="videos" id="videoList">
 
-  <div class="card">
+  <article class="card">
     <iframe src="https://www.youtube.com/embed/H5VfIhDRTso"
-            title="Find Nature to Heal"
-            loading="lazy" allowfullscreen></iframe>
-
+      title="Find Nature to Heal" loading="lazy" allowfullscreen></iframe>
     <div class="video-description">
       <h3>Find Nature to Heal</h3>
-     <p>Reconnect with the beauty of nature through peaceful views of trees, gentle sunlight, and the calming atmosphere of the natural world.</p>
-
-<p>Spending time appreciating nature reminds us of the importance of protecting our environment, preserving green spaces, and caring for our planet.</p>
-
-<p>Take a moment for yourself. Find peace. Find nature. Find time to heal.</p>
+      <p>Reconnect with the beauty of nature through peaceful views of trees, gentle sunlight, and the calming atmosphere of the natural world.</p>
+      <p>Spending time appreciating nature reminds us of the importance of protecting our environment, preserving green spaces, and caring for our planet.</p>
+      <p>Take a moment for yourself. Find peace. Find nature. Find time to heal.</p>
+      <a class="watch" href="video1.html">Watch Full Video</a>
     </div>
-  </div>
+  </article>
 
-  <div class="card">
+  <article class="card">
     <iframe src="https://www.youtube.com/embed/dytlGAgdjI0"
-            title="Protect Nature"
-            loading="lazy" allowfullscreen></iframe>
-
+      title="Protect Nature" loading="lazy" allowfullscreen></iframe>
     <div class="video-description">
       <h3>Protect Nature</h3>
       <p>Nature is our lifeline. Every tree, forest, mountain, and living organism plays an important role in sustaining life on Earth.</p>
       <p>Join this peaceful journey as a person walks through the heart of the forest and climbs a mountain, surrounded by the beauty of the natural world. This reminds us that nature is something we must protect.</p>
       <p>Forests provide clean air, support biodiversity, protect our environment, and sustain countless lives.</p>
       <p>Protect nature. Preserve life. Secure our future.</p>
+      <a class="watch" href="video2.html">Watch Full Video</a>
     </div>
-  </div>
-<div class="card">
-    <iframe src="https://www.youtube.com/embed/HX_Jff8pYm0"
-            title="Climate Urgent Call"
-            loading="lazy" allowfullscreen></iframe>
+  </article>
 
+  <article class="card">
+    <iframe src="https://www.youtube.com/embed/HX_Jff8pYm0"
+      title="My Video #3" loading="lazy" allowfullscreen></iframe>
     <div class="video-description">
-      <h3>Climate Urgent Call</h3>
+      <h3>My Video #3</h3>
       <p>Climate change is changing everything around us. Our environment, our communities, and our future are already being affected. But the future is still in our hands.</p>
       <p>Together, we can take action, protect our planet, and create a better future for the next generation.</p>
       <p><strong>Let's protect our planet together. The future starts with us.</strong></p>
+      <a class="watch" href="video3.html">Watch Full Video</a>
     </div>
-  </div>
+  </article>
 
+</section>
+
+<section class="about">
+  <h2>About The Melting Point</h2>
+  <p>The Melting Point shares environmental videos that encourage awareness, appreciation of nature, and action to protect our planet. Through video storytelling, we hope to inspire people to care for the environment and build a sustainable future.</p>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 The Melting Point. All rights reserved.</p>
+  <p>
+    <a href="about.html">About</a> |
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="contact.html">Contact</a>
+  </p>
+  <p><a href="https://www.youtube.com/@themeltingpoint-g8k" target="_blank" rel="noopener">Visit our YouTube Channel</a></p>
+</footer>
+
+</body>
+</html>
