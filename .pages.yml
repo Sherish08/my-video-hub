@@ -1,0 +1,73 @@
+
+media:
+  input: uploads
+  output: /my-video-hub/uploads
+
+content:
+  - name: videos
+    label: Environmental Videos
+    type: collection
+    path: content/videos
+    format: json
+    filename: "{primary}.json"
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: youtube_id
+        type: string
+      - name: description
+        type: text
+      - name: date
+        type: date
+
+  - name: articles
+    label: Articles
+    type: collection
+    path: content/articles
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: cover
+        type: image
+      - name: excerpt
+        type: text
+      - name: body
+        type: rich-text
+
+  - name: gallery
+    label: Photo Gallery
+    type: collection
+    path: content/gallery
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: image
+        type: image
+      - name: description
+        type: text
+
+  - name: updates
+    label: Environmental Updates
+    type: collection
+    path: content/updates
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: image
+        type: image
+      - name: body
+        type: rich-text
+
+settings:
+  content:
+    merge: true
