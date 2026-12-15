@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6628259530549495" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Read environmental news, announcements, and updates from The Melting Point.">
+<meta name="theme-color" content="#06152e">
+<title>Environmental Updates | The Melting Point</title>
+<style>
+*{box-sizing:border-box}html{min-height:100%;background:#06152e}body{margin:0;min-height:100vh;background:#06152e url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1920&q=85") center top/cover fixed;color:#fff;font-family:Arial,sans-serif}
+header{background:#1b1b1b;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:2px solid #ff333b}.logo{color:#ff333b;font-size:23px;font-weight:bold}nav a{color:#fff;text-decoration:none;margin:8px;font-size:14px}nav a:hover,footer a:hover{color:#ff333b}
+main{max-width:1200px;margin:auto;padding:30px 15px}h1,h2{color:#ff333b}h1{border-left:4px solid #ff333b;padding-left:12px}.intro{color:#ddd;line-height:1.7}.updates-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}.card{background:rgba(10,20,40,.94);border-radius:12px;padding:20px;box-shadow:0 5px 20px rgba(0,0,0,.35)}.card img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:8px;margin-bottom:14px}.card h2{font-size:21px;margin:8px 0}.date{color:#ff888d;font-size:12px}.card p{color:#ddd;line-height:1.7;white-space:pre-wrap}footer{text-align:center;padding:30px;background:#1b1b1b;color:#aaa;margin-top:40px}footer a{color:#ff333b;margin:0 8px}
+@media(max-width:650px){.updates-grid{grid-template-columns:1fr}header{justify-content:center}}
+</style>
+</head>
+<body>
+<header><div class="logo">▶ THE MELTING POINT</div><nav><a href="index.html">Home</a><a href="index.html#videos">Videos</a><a href="articles.html">Articles</a><a href="gallery.html">Photo Gallery</a><a href="updates.html">Environmental Updates</a><a href="about.html">About</a></nav></header>
+<main><h1>Environmental Updates</h1><p class="intro">News, announcements, and updates about environmental protection, conservation, and our planet.</p><section class="updates-grid" id="updatesList"><p>Loading environmental updates...</p></section></main>
+<footer><p>© 2026 The Melting Point. All rights reserved.</p><p><a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact</a></p><p><a href="https://www.youtube.com/@themeltingpoint-g8k" target="_blank" rel="noopener">Visit our YouTube Channel</a></p></footer>
+<script>
+(async function(){
+ const target=document.getElementById("updatesList");
+ function field(meta,name){const lines=meta.split(/\r?\n/);const i=lines.findIndex(x=>x.startsWith(name+":"));if(i<0)return "";const first=lines[i].slice(name.length+1).trim();if(first&&first!==">"&&first!==">-"&&first!=="|")return first.replace(/^["']|["']$/g,"");const out=[];for(let j=i+1;j<lines.length&&/^\s+/.test(lines[j]);j++)out.push(lines[j].trim());return out.join(" ");}
+ try{
+  const tr=await fetch("https://api.github.com/repos/Sherish08/my-video-hub/git/trees/main?recursive=1");if(!tr.ok)throw Error("Could not load updates");const tree=await tr.json();
+  const files=(tree.tree||[]).filter(x=>x.type==="blob"&&x.path.startsWith("content/updates/")&&x.path.endsWith(".md")).sort((a,b)=>b.path.localeCompare(a.path));
+  if(!files.length){target.textContent="No environmental updates have been published yet. Add your first update through Pages CMS.";return;}
+  target.replaceChildren();
+  for(const file of files){const res=await fetch("https://raw.githubusercontent.com/Sherish08/my-video-hub/main/"+file.path);if(!res.ok)continue;const raw=await res.text();const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);if(!m)continue;const meta=m[1],body=m[2].trim(),title=field(meta,"title")||"Environmental update",date=field(meta,"date"),imagePath=field(meta,"image"),bodyText=field(meta,"body")||body;const card=document.createElement("article");card.className="card";if(imagePath){const img=document.createElement("img");img.src=imagePath;img.alt=title;img.loading="lazy";card.appendChild(img);}const dateEl=document.createElement("div");dateEl.className="date";dateEl.textContent=date;const heading=document.createElement("h2");heading.textContent=title;const p=document.createElement("p");p.textContent=bodyText;card.append(dateEl,heading,p);target.appendChild(card);}
+  if(!target.children.length)target.textContent="Updates could not be loaded. Please check the entries in Pages CMS.";
+ }catch(e){target.textContent="Environmental updates are temporarily unavailable. Please try again later.";}
+})();
+</script>
+</body></html>
