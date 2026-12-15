@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6628259530549495" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore environmental photographs and reminders from The Melting Point.">
+<meta name="theme-color" content="#06152e">
+<title>Photo Gallery | The Melting Point</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#06152e;color:white;font-family:Arial,sans-serif;background-image:linear-gradient(rgba(3,12,30,.72),rgba(3,12,30,.82)),url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1920&q=85");background-size:cover;background-position:center top}
+header{background:#1b1b1b;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:2px solid #ff333b}.logo{color:#ff333b;font-size:23px;font-weight:bold}nav a{color:white;text-decoration:none;margin:8px;font-size:14px}nav a:hover{color:#ff333b}
+main{max-width:1200px;margin:auto;padding:30px 18px}h1,h2{color:#ff333b}h1{font-size:32px}.intro{line-height:1.7;color:#ddd}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:25px}.card{background:rgba(10,20,40,.94);border-radius:12px;padding:15px;box-shadow:0 5px 20px rgba(0,0,0,.35)}.card img{width:100%;height:230px;object-fit:cover;border-radius:8px;display:block}.card h2{font-size:20px;margin-bottom:8px}.date{font-size:12px;color:#ff999d}.card p{color:#ddd;line-height:1.6}footer{text-align:center;padding:25px;background:#1b1b1b;color:#aaa;margin-top:40px}footer a{color:#ff333b}@media(max-width:650px){header{justify-content:center;gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="logo">▶ THE MELTING POINT</div><nav><a href="index.html">Home</a><a href="index.html#videos">Videos</a><a href="articles.html">Articles</a><a href="gallery.html">Photo Gallery</a><a href="about.html">About</a></nav></header>
+<main><h1>Environmental Photo Gallery</h1><p class="intro">Images that remind us to appreciate nature and protect our planet.</p><section class="gallery" id="gallery"><p>Loading photos...</p></section></main>
+<footer><p>© 2026 The Melting Point. All rights reserved.</p><p><a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact</a></p></footer>
+<script>
+(async function(){
+ const target=document.getElementById("gallery");
+ function field(meta,name){
+  const lines=meta.split(/\r?\n/);const i=lines.findIndex(x=>x.startsWith(name+":"));if(i<0)return "";
+  const first=lines[i].slice(name.length+1).trim();
+  if(first&&first!==">"&&first!==">-"&&first!=="|")return first.replace(/^["']|["']$/g,"");
+  const parts=[];for(let j=i+1;j<lines.length&&/^\s+/.test(lines[j]);j++)parts.push(lines[j].trim());return parts.join(" ");
+ }
+ try{
+  const tr=await fetch("https://api.github.com/repos/Sherish08/my-video-hub/git/trees/main?recursive=1");if(!tr.ok)throw Error("Could not load gallery list");
+  const tree=await tr.json();const files=(tree.tree||[]).filter(x=>x.type==="blob"&&x.path.startsWith("content/gallery/")&&x.path.endsWith(".md")).sort((a,b)=>b.path.localeCompare(a.path));
+  if(!files.length){target.textContent="No photos have been added yet.";return;}
+  target.replaceChildren();
+  for(const file of files){
+   const res=await fetch("https://raw.githubusercontent.com/Sherish08/my-video-hub/main/"+file.path);if(!res.ok)continue;
+   const raw=await res.text();const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);if(!m)continue;
+   const meta=m[1],title=field(meta,"title")||"Environmental photo",date=field(meta,"date"),description=field(meta,"description"),image=field(meta,"image");
+   if(!image)continue;
+   const card=document.createElement("article");card.className="card";const img=document.createElement("img");img.src=image;img.alt=title;img.loading="lazy";
+   const heading=document.createElement("h2");heading.textContent=title;const dateEl=document.createElement("div");dateEl.className="date";dateEl.textContent=date;
+   const p=document.createElement("p");p.textContent=description;card.append(img,dateEl,heading,p);target.appendChild(card);
+  }
+  if(!target.children.length)target.textContent="Photos could not be loaded. Please check the image entries in Pages CMS.";
+ }catch(e){target.textContent="The photo gallery is temporarily unavailable. Please try again later.";}
+})();
+</script>
+</body></html>
