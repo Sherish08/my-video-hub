@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6628259530549495" crossorigin="anonymous"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#06152e">
+<meta name="description" content="Environmental article from The Melting Point."><title>Article | The Melting Point</title>
+<style>
+*{box-sizing:border-box}html{min-height:100%;background:#06152e}body{margin:0;min-height:100vh;background:#06152e url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1920&q=85") center top/cover fixed;color:#fff;font-family:Arial,sans-serif}
+header{background:#1b1b1b;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:2px solid #ff333b}.logo{color:#ff333b;font-size:23px;font-weight:bold}nav a{color:#fff;text-decoration:none;margin:8px;font-size:14px}nav a:hover,footer a:hover{color:#ff333b}
+main{max-width:900px;margin:35px auto;padding:28px 22px;background:rgba(10,20,40,.95);border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.35)}h1{color:#ff333b;line-height:1.3}.date{color:#ff888d;font-size:13px}.body{font-size:17px;line-height:1.9;color:#eee;overflow-wrap:anywhere}.body p{margin:0 0 18px}.back{display:inline-block;color:#fff;background:#ff333b;padding:11px 18px;border-radius:5px;text-decoration:none;margin-top:20px}footer{text-align:center;padding:30px;background:#1b1b1b;color:#aaa;margin-top:40px}footer a{color:#ff333b;margin:0 8px}
+@media(max-width:650px){header{justify-content:center}main{margin:20px 12px;padding:22px 16px}}
+</style>
+</head>
+<body>
+<header><div class="logo">▶ THE MELTING POINT</div><nav><a href="index.html">Home</a><a href="articles.html">Articles</a><a href="about.html">About</a></nav></header>
+<main><div class="date" id="articleDate"></div><h1 id="articleTitle">Loading article...</h1><div class="body" id="articleBody"></div><a class="back" href="articles.html">← Back to Articles</a></main>
+<footer><p>© 2026 The Melting Point. All rights reserved.</p><p><a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact</a></p></footer>
+<script>
+(async function(){
+ const title=document.getElementById("articleTitle"),date=document.getElementById("articleDate"),body=document.getElementById("articleBody");
+ function field(meta,name){const lines=meta.split(/\r?\n/);const i=lines.findIndex(x=>x.startsWith(name+":"));if(i<0)return "";const first=lines[i].slice(name.length+1).trim();if(first&&first!==">"&&first!==">-"&&first!=="|")return first.replace(/^["']|["']$/g,"");const out=[];for(let j=i+1;j<lines.length&&/^\s+/.test(lines[j]);j++)out.push(lines[j].trim());return out.join(" ");}
+ try{
+  const file=new URLSearchParams(location.search).get("file")||"";
+  if(!/^content\/articles\/[a-zA-Z0-9._-]+\.md$/.test(file))throw Error("Invalid article path");
+  const res=await fetch("https://raw.githubusercontent.com/Sherish08/my-video-hub/main/"+file);if(!res.ok)throw Error("Article not found");
+  const raw=await res.text();const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);if(!m)throw Error("Invalid article format");
+  const meta=m[1],content=m[2].trim();title.textContent=field(meta,"title")||"Environmental article";date.textContent=field(meta,"date");
+  document.title=title.textContent+" | The Melting Point";
+  body.replaceChildren();
+  content.split(/\r?\n\s*\r?\n/).filter(Boolean).forEach(block=>{const p=document.createElement("p");p.textContent=block.replace(/^#{1,6}\s+/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/\*(.*?)\*/g,"$1");body.append(p);});
+ }catch(e){title.textContent="Article unavailable";body.textContent="This article could not be loaded. Please return to the Articles page and try again.";}
+})();
+</script>
+</body></html>
