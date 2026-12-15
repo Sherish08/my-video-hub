@@ -22,7 +22,7 @@ main{max-width:900px;margin:35px auto;padding:28px 22px;background:rgba(10,20,40
  try{
   const file=new URLSearchParams(location.search).get("file")||"";
   if(!/^content\/articles\/[a-zA-Z0-9._-]+\.md$/.test(file))throw Error("Invalid article path");
-  const res=await fetch("https://raw.githubusercontent.com/Sherish08/my-video-hub/cms-integration/"+file);if(!res.ok)throw Error("Article not found");
+  const res=await fetch("https://raw.githubusercontent.com/Sherish08/my-video-hub/main/"+file);if(!res.ok)throw Error("Article not found");
   const raw=await res.text();const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);if(!m)throw Error("Invalid article format");
   const meta=m[1],content=m[2].trim();title.textContent=field(meta,"title")||"Environmental article";date.textContent=field(meta,"date");
   document.title=title.textContent+" | The Melting Point";
