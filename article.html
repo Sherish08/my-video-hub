@@ -15,7 +15,7 @@ main{max-width:900px;margin:35px auto;padding:28px 22px;background:rgba(10,20,40
 </head>
 <body>
 <header><div class="logo">▶ THE MELTING POINT</div><nav><a href="index.html">Home</a><a href="articles.html">Articles</a><a href="about.html">About</a></nav></header>
-<main><button class="share-button" type="button" onclick="sharePage()">↗ Share this page</button><div class="date" id="articleDate"></div><h1 id="articleTitle">Loading article...</h1><div class="body" id="articleBody"></div><a class="back" href="articles.html">← Back to Articles</a></main>
+<main><button class="share-button" type="button" onclick="sharePage()">↗ Share this page</button><div class="date" id="articleDate"></div><h1 id="articleTitle">Loading article...</h1><div class="body" id="articleBody"></div><a class="back" id="backLink" href="articles.html">← Back to Articles</a></main>
 <footer><p>© 2026 The Melting Point. All rights reserved.</p><p><a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact</a></p><p><a class="admin-upload" href="https://app.pagescms.org/github/Sherish08/my-video-hub/main" target="_blank" rel="noopener">Admin: Upload Content</a></p></footer>
 <script>
 (async function(){
@@ -26,10 +26,10 @@ main{max-width:900px;margin:35px auto;padding:28px 22px;background:rgba(10,20,40
   if(!/^content\/articles\/[a-zA-Z0-9._-]+\.md$/.test(file))throw Error("Invalid article path");
   const res=await fetch("https://raw.githubusercontent.com/Sherish08/my-video-hub/main/"+file);if(!res.ok)throw Error("Article not found");
   const raw=await res.text();const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);if(!m)throw Error("Invalid article format");
-  const meta=m[1],content=m[2].trim();title.textContent=field(meta,"title")||"Environmental article";date.textContent=field(meta,"date");
+  const meta=m[1],content=field(meta,"body")||m[2].trim();const isUpdate=file.startsWith("content/updates/");title.textContent=field(meta,"title")||"Environmental article";date.textContent=field(meta,"date");const back=document.getElementById("backLink");back.href=isUpdate?"updates.html":"articles.html";back.textContent=isUpdate?"← Back to Environmental Updates":"← Back to Articles";
   document.title=title.textContent+" | The Melting Point";
   body.replaceChildren();
-  content.split(/\r?\n\s*\r?\n/).filter(Boolean).forEach(block=>{const p=document.createElement("p");p.textContent=block.replace(/^#{1,6}\s+/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/\*(.*?)\*/g,"$1");body.append(p);});
+  content.split(/\r?\n\s*\r?\n/).filter(Boolean).forEach(block=>{const clean=block.trim();if(/^(WHAT MANGROVES DO|WHY PLANTING TREES IS NOT ENOUGH|PRACTICAL WAYS COMMUNITIES CAN HELP|A LOCAL ACTION STARTS WITH GOOD COORDINATION|SOURCES AND FURTHER READING)$/.test(clean)){const h=document.createElement("h2");h.textContent=clean;h.style.color="#ff888d";body.append(h);}else{const p=document.createElement("p");p.textContent=clean.replace(/^#{1,6}\s+/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/\*(.*?)\*/g,"$1");body.append(p);}});
  }catch(e){title.textContent="Article unavailable";body.textContent="This article could not be loaded. Please return to the Articles page and try again.";}
 })();
 </script>
