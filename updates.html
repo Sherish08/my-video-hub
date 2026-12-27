@@ -11,7 +11,18 @@
 *{box-sizing:border-box}html{min-height:100%;background:#06152e}body{margin:0;min-height:100vh;background:#06152e url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1920&q=85") center top/cover fixed;color:#fff;font-family:Arial,sans-serif}
 header{background:#1b1b1b;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:2px solid #ff333b}.logo{color:#ff333b;font-size:23px;font-weight:bold}nav a{color:#fff;text-decoration:none;margin:8px;font-size:14px}nav a:hover,footer a:hover{color:#ff333b}
 main{max-width:1200px;margin:auto;padding:30px 15px}h1,h2{color:#ff333b}h1{border-left:4px solid #ff333b;padding-left:12px}.intro{color:#ddd;line-height:1.7}.updates-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}.card{background:rgba(10,20,40,.94);border-radius:12px;padding:20px;box-shadow:0 5px 20px rgba(0,0,0,.35)}.card img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:8px;margin-bottom:14px}.card h2{font-size:21px;margin:8px 0}.date{color:#ff888d;font-size:12px}.card p{color:#ddd;line-height:1.7;white-space:pre-wrap}.read-more{display:inline-block;margin-top:10px;color:#ff888d;font-weight:bold;text-decoration:none}.read-more:hover{text-decoration:underline}footer{text-align:center;padding:30px;background:#1b1b1b;color:#aaa;margin-top:40px}footer a{color:#ff333b;margin:0 8px}
-@media(max-width:650px){.updates-grid{grid-template-columns:1fr}header{justify-content:center}}
+
+.resources-section{margin-top:28px;background:rgba(10,20,40,.94);border-radius:12px;padding:24px;box-shadow:0 5px 20px rgba(0,0,0,.35)}
+.resources-section>p{color:#ddd;line-height:1.75}
+.resources-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.resource-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:18px}
+.resource-item h3{color:#fff;font-size:17px;line-height:1.4;margin:0 0 9px}
+.resource-item p{color:#ddd;line-height:1.65;margin:0 0 12px}
+.resource-item a{color:#ff888d;font-weight:bold;text-decoration:none}
+.resource-item a:hover{text-decoration:underline}
+.resources-section .resource-note{font-size:13px;color:#bbb;margin-top:18px}
+@media(max-width:650px){.updates-grid,.resources-grid{grid-template-columns:1fr}header{justify-content:center}}
+
 
 .share-button{display:inline-block;background:#ff333b;color:#fff;border:0;border-radius:5px;padding:10px 17px;font-size:14px;font-weight:bold;cursor:pointer;margin:12px 0;text-decoration:none}.share-button:hover{background:#d9252d}.admin-upload{display:inline-block;color:#ff777d;font-size:13px;text-decoration:none;margin:8px}.admin-upload:hover{text-decoration:underline}
 </style>
@@ -37,12 +48,19 @@ main{max-width:1200px;margin:auto;padding:30px 15px}h1,h2{color:#ff333b}h1{borde
 <p><strong>Coastal and marine protection:</strong> Keep informed about mangrove protection, coastal erosion, marine pollution, and responsible restoration. Local conditions matter, so restoration projects should use suitable native species and consider tides, soil, and natural water flow.</p>
 <p><strong>Weather and climate:</strong> Pay attention to official weather advisories, changing rainfall patterns, heat risks, and preparedness guidance. Follow official announcements during severe weather and take precautions recommended by local authorities.</p>
 <p><strong>Waste and water quality:</strong> Watch for community clean-up activities, proper waste collection, plastic pollution, and efforts to keep rivers and waterways free from contamination. Reducing waste at home and disposing of it correctly are practical ways to contribute.</p>
-<h2>Useful Philippine Information Sources</h2>
-<ul style="color:#ddd;line-height:1.9">
-<li><a href="https://www.denr.gov.ph/" target="_blank" rel="noopener" style="color:#ff888d">Department of Environment and Natural Resources (DENR)</a> — environmental programs, policies, and announcements.</li>
-<li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener" style="color:#ff888d">PAGASA</a> — official weather forecasts, warnings, and climate information.</li>
-<li><a href="https://climate.gov.ph/" target="_blank" rel="noopener" style="color:#ff888d">Climate Change Commission</a> — climate change information and national initiatives.</li>
-</ul>
+<section class="resources-section" aria-labelledby="helpful-resources-title">
+<h2 id="helpful-resources-title">Helpful Environmental Resources</h2>
+<p>Explore these trusted organizations for environmental news, official advisories, research, conservation guidance, and practical ways to care for the Philippines' natural environment. Open the original source for the latest information.</p>
+<div class="resources-grid">
+<article class="resource-item"><h3>Department of Environment and Natural Resources (DENR)</h3><p>Find national environmental policies, conservation programs, public announcements, and information about protecting forests, coasts, water, and other natural resources.</p><a href="https://www.denr.gov.ph/" target="_blank" rel="noopener noreferrer">Visit DENR →</a></article>
+<article class="resource-item"><h3>Philippine Atmospheric, Geophysical and Astronomical Services Administration (PAGASA)</h3><p>Check official weather forecasts, tropical cyclone bulletins, rainfall and flood-related advisories, and climate information to help communities prepare.</p><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">Visit PAGASA →</a></article>
+<article class="resource-item"><h3>Climate Change Commission (CCC)</h3><p>Learn about climate change adaptation and mitigation, national climate policies, educational materials, and programs that support climate-resilient communities.</p><a href="https://climate.gov.ph/" target="_blank" rel="noopener noreferrer">Visit the Climate Change Commission →</a></article>
+<article class="resource-item"><h3>Biodiversity Management Bureau (BMB)</h3><p>Explore information about Philippine wildlife, protected areas, ecosystems, biodiversity conservation, and efforts to protect habitats and threatened species.</p><a href="https://bmb.gov.ph/" target="_blank" rel="noopener noreferrer">Visit BMB →</a></article>
+<article class="resource-item"><h3>Environmental Management Bureau (EMB)</h3><p>Read about environmental quality, pollution prevention, solid waste management, clean water, and environmental laws and programs.</p><a href="https://emb.gov.ph/" target="_blank" rel="noopener noreferrer">Visit EMB →</a></article>
+<article class="resource-item"><h3>WWF-Philippines</h3><p>Discover conservation stories and educational information about biodiversity, oceans, forests, climate action, and sustainable living.</p><a href="https://wwf.org.ph/" target="_blank" rel="noopener noreferrer">Visit WWF-Philippines →</a></article>
+</div>
+<p class="resource-note">Editorial note: The Melting Point is an independent educational website. These links are provided as starting points for readers to consult original sources; inclusion does not imply endorsement or partnership.</p>
+</section>
 <h2>Turn Awareness into Action</h2>
 <p>Share verified information, join responsible community activities, conserve water and energy, reduce single-use plastics, protect trees and wildlife, and support environmental programs based on local needs. Small actions become more meaningful when families, schools, organizations, and local leaders work together.</p>
 <p style="color:#ff888d;font-weight:bold">Stay informed. Check the facts. Help protect our shared environment.</p>
