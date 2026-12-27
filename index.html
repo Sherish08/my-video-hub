@@ -191,6 +191,17 @@ footer a {
 .environment-item p{color:#ddd;line-height:1.7;margin:0}
 .environment-action{color:#e5e7eb;line-height:1.8}
 .environment-note{border-left:3px solid #ff333b;padding:12px 16px;background:rgba(255,255,255,.06);color:#eee;line-height:1.8;margin-top:20px}
+
+.resource-section{margin-top:44px;padding:24px;background:rgba(10,20,40,.95);border-radius:14px;box-shadow:0 5px 20px rgba(0,0,0,.3)}
+.resource-section>p{color:#e5e7eb;line-height:1.8}
+.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.resource-card{display:block;padding:18px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.resource-card:hover{border-color:#ff333b;background:rgba(255,255,255,.11)}
+.resource-card h3{margin:0 0 8px;color:#fff}
+.resource-card p{margin:0;color:#ddd;line-height:1.7;font-size:14px}
+.resource-card span{display:inline-block;margin-top:12px;color:#ff888d;font-weight:bold;font-size:13px}
+.resource-note{margin-top:18px;padding:14px 16px;border-left:3px solid #ff333b;background:rgba(255,255,255,.06);color:#eee;line-height:1.7}
+@media(max-width:650px){.resource-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.environment-grid{grid-template-columns:1fr}.environment-item img{height:210px}}
 
 </style>
@@ -296,6 +307,44 @@ footer a {
   <div class="environment-note"><strong>Our reminder:</strong> Protecting the planet begins with everyday choices—but lasting progress grows when individuals, schools, communities, and leaders work together. Care for nature today so future generations can enjoy clean water, healthy ecosystems, and a safer place to live.</div>
 </section>
 
+
+<section class="resource-section" id="environmental-resources">
+  <h2>Helpful Environmental Resources</h2>
+  <p>Learning about the environment is an important first step toward protecting it. The following Philippine government agencies and environmental organizations provide information, advisories, educational materials, and guidance. Visit their official websites for the latest announcements and resources.</p>
+  <div class="resource-grid">
+    <a class="resource-card" href="https://www.denr.gov.ph/" target="_blank" rel="noopener">
+      <h3>Department of Environment and Natural Resources (DENR)</h3>
+      <p>Explore national environmental programs, policies, conservation initiatives, and announcements about forests, land, water, and natural resources.</p>
+      <span>Visit the DENR website →</span>
+    </a>
+    <a class="resource-card" href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener">
+      <h3>Philippine Atmospheric, Geophysical and Astronomical Services Administration (PAGASA)</h3>
+      <p>Check official weather forecasts, tropical cyclone bulletins, rainfall warnings, climate information, and public advisories.</p>
+      <span>Visit PAGASA →</span>
+    </a>
+    <a class="resource-card" href="https://climate.gov.ph/" target="_blank" rel="noopener">
+      <h3>Climate Change Commission</h3>
+      <p>Learn about climate change, adaptation, mitigation, national climate policies, and ways communities can become more climate-resilient.</p>
+      <span>Visit the Climate Change Commission →</span>
+    </a>
+    <a class="resource-card" href="https://bmb.gov.ph/" target="_blank" rel="noopener">
+      <h3>Biodiversity Management Bureau</h3>
+      <p>Find information about Philippine biodiversity, protected areas, wildlife conservation, and the protection of important habitats.</p>
+      <span>Visit the Biodiversity Management Bureau →</span>
+    </a>
+    <a class="resource-card" href="https://emb.gov.ph/" target="_blank" rel="noopener">
+      <h3>Environmental Management Bureau</h3>
+      <p>Explore environmental management information, pollution prevention, environmental quality programs, and related public guidance.</p>
+      <span>Visit the Environmental Management Bureau →</span>
+    </a>
+    <a class="resource-card" href="https://www.wwf.org.ph/" target="_blank" rel="noopener">
+      <h3>WWF-Philippines</h3>
+      <p>Discover educational materials and conservation work related to wildlife, oceans, forests, sustainable communities, and responsible choices.</p>
+      <span>Visit WWF-Philippines →</span>
+    </a>
+  </div>
+  <div class="resource-note"><strong>A helpful reminder:</strong> Always check the date and source of environmental information. For urgent weather warnings and public safety instructions, follow the latest official advisories from PAGASA and your local authorities. The Melting Point shares these links for educational purposes and is not an official government website.</div>
+</section>
 
 <section class="latest-articles" id="articles">
   <h2>Latest Environmental Articles</h2>
