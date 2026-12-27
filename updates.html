@@ -28,20 +28,7 @@ main{max-width:1200px;margin:auto;padding:30px 15px}h1,h2{color:#ff333b}h1{borde
 </article>
 </section></main>
 <footer><p>© 2026 The Melting Point. All rights reserved.</p><p><a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact</a></p><p><a href="https://www.youtube.com/@themeltingpoint-g8k" target="_blank" rel="noopener">Visit our YouTube Channel</a></p><p><a class="admin-upload" href="https://app.pagescms.org/github/Sherish08/my-video-hub/main" target="_blank" rel="noopener">Admin: Upload Content</a></p></footer>
-<script>
-(async function(){
- const target=document.getElementById("updatesList");
- function field(meta,name){const lines=meta.split(/\r?\n/);const i=lines.findIndex(x=>x.startsWith(name+":"));if(i<0)return "";const first=lines[i].slice(name.length+1).trim();if(first&&first!==">"&&first!==">-"&&first!=="|")return first.replace(/^["']|["']$/g,"");const out=[];for(let j=i+1;j<lines.length&&/^\s+/.test(lines[j]);j++)out.push(lines[j].trim());return out.join(" ");}
- try{
-  const tr=await fetch("https://api.github.com/repos/Sherish08/my-video-hub/git/trees/main?recursive=1");if(!tr.ok)throw Error("Could not load updates");const tree=await tr.json();
-  const files=(tree.tree||[]).filter(x=>x.type==="blob"&&x.path.startsWith("content/updates/")&&x.path.endsWith(".md")).sort((a,b)=>b.path.localeCompare(a.path));
-  if(!files.length){target.textContent="No environmental updates have been published yet. Add your first update through Pages CMS.";return;}
-  target.replaceChildren();
-  for(const file of files){const res=await fetch("https://raw.githubusercontent.com/Sherish08/my-video-hub/main/"+file.path);if(!res.ok)continue;const raw=await res.text();const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);if(!m)continue;const meta=m[1],body=m[2].trim(),title=field(meta,"title")||"Environmental update",date=field(meta,"date"),imagePath=field(meta,"image"),bodyText=field(meta,"body")||body;const card=document.createElement("article");card.className="card";if(imagePath){const img=document.createElement("img");img.src=imagePath;img.alt=title;img.loading="lazy";card.appendChild(img);}const dateEl=document.createElement("div");dateEl.className="date";dateEl.textContent=date;const heading=document.createElement("h2");heading.textContent=title;const p=document.createElement("p");p.textContent=bodyText.length>260?bodyText.slice(0,260).trimEnd()+"…":bodyText;const link=document.createElement("a");link.className="read-more";link.href="article.html?file="+encodeURIComponent(file.path);link.textContent="Read Full Story →";card.append(dateEl,heading,p,link);target.appendChild(card);}
-  if(!target.children.length)target.textContent="Updates could not be loaded. Please check the entries in Pages CMS.";
- }catch(e){target.textContent="Environmental updates are temporarily unavailable. Please try again later.";}
-})();
-</script>
+
 
 <script>
 async function sharePage(){const shareData={title:document.title,text:"Explore environmental content from The Melting Point.",url:window.location.href};try{if(navigator.share){await navigator.share(shareData);}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(shareData.url);alert("Page link copied. You can now paste and share it.");}else{window.prompt("Copy this link to share:",shareData.url);}}catch(error){if(error&&error.name!=="AbortError")alert("Sharing is unavailable on this device. You can copy the page address from your browser.");}}
