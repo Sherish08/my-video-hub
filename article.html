@@ -42,7 +42,36 @@ main{max-width:900px;margin:35px auto;padding:28px 22px;background:rgba(10,20,40
   const meta=m[1];const bodyMatch=meta.match(/^body:\s*[>|-]?\s*\r?\n([\s\S]*)$/m);const content=bodyMatch?bodyMatch[1].replace(/^ {2}/gm,"").trim():m[2].trim();const isUpdate=file.startsWith("content/updates/");title.textContent=field(meta,"title")||"Environmental article";date.textContent=field(meta,"date");const back=document.getElementById("backLink");back.href=isUpdate?"updates.html":"articles.html";back.textContent=isUpdate?"← Back to Environmental Updates":"← Back to Articles";
   document.title=title.textContent+" | The Melting Point";
   body.replaceChildren();
-  content.split(/\r?\n\s*\r?\n/).filter(Boolean).forEach(block=>{const clean=block.trim();if(/^(WHAT ARE MANGROVES\?|WHAT MANGROVES DO|WHY PLANTING TREES IS NOT ENOUGH|PRACTICAL WAYS COMMUNITIES CAN HELP|A LOCAL ACTION STARTS WITH GOOD COORDINATION|SOURCES AND FURTHER READING)$/.test(clean)){const h=document.createElement("h2");h.textContent=clean;h.style.color="#ff888d";body.append(h);}else{const p=document.createElement("p");p.textContent=clean.replace(/^#{1,6}\s+/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/\*(.*?)\*/g,"$1");body.append(p);}});
+  function inline(parent,text){
+   const pattern=/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+   let last=0,match;
+   while((match=pattern.exec(text))!==null){
+    if(match.index>last)parent.append(document.createTextNode(text.slice(last,match.index)));
+    if(match[1]){const a=document.createElement("a");a.textContent=match[1];a.href=match[2];a.target="_blank";a.rel="noopener noreferrer";parent.append(a);}
+    else if(match[3]){const strong=document.createElement("strong");strong.textContent=match[3];parent.append(strong);}
+    else if(match[4]){const em=document.createElement("em");em.textContent=match[4];parent.append(em);}
+    last=pattern.lastIndex;
+   }
+   if(last<text.length)parent.append(document.createTextNode(text.slice(last)));
+  }
+  const lines=content.split(/\r?\n/);let i=0;
+  while(i<lines.length){
+   const line=lines[i].trim();
+   if(!line){i++;continue;}
+   const heading=line.match(/^(#{1,3})\s+(.+)$/);
+   if(heading){const h=document.createElement("h"+Math.min(heading[1].length+1,4));h.style.color="#ff888d";inline(h,heading[2]);body.append(h);i++;continue;}
+   if(/^[-*]\s+/.test(line)){
+    const ul=document.createElement("ul");
+    while(i<lines.length&&/^\s*[-*]\s+/.test(lines[i])){const li=document.createElement("li");inline(li,lines[i].trim().replace(/^[-*]\s+/,""));ul.append(li);i++;}
+    body.append(ul);continue;
+   }
+   if(/^\d+\.\s+/.test(line)){
+    const ol=document.createElement("ol");
+    while(i<lines.length&&/^\s*\d+\.\s+/.test(lines[i])){const li=document.createElement("li");inline(li,lines[i].trim().replace(/^\d+\.\s+/,""));ol.append(li);i++;}
+    body.append(ol);continue;
+   }
+   const p=document.createElement("p");inline(p,line);body.append(p);i++;
+  }
  }catch(e){title.textContent="Article unavailable";body.textContent="This article could not be loaded. Please return to the Articles page and try again.";}
 })();
 </script>
