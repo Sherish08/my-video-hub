@@ -19,35 +19,23 @@ main{max-width:1200px;margin:auto;padding:30px 18px}h1,h2{color:#ff333b}h1{font-
 <header><div class="logo">▶ THE MELTING POINT</div><nav><a href="index.html">Home</a><a href="index.html#videos">Videos</a><a href="articles.html">Articles</a>
     <a href="updates.html">Environmental Updates</a><a href="gallery.html">Photo Gallery</a><a href="about.html">About</a></nav></header>
 <main>
-<button class="share-button" type="button" onclick="sharePage()">↗ Share this page</button><h1>Environmental Photo Gallery</h1><p class="intro">Images that remind us to appreciate nature and protect our planet.</p><section class="gallery" id="gallery"><p>Loading photos...</p></section></main>
+<button class="share-button" type="button" onclick="sharePage()">↗ Share this page</button>
+<h1>Environmental Photo Gallery</h1>
+<p class="intro">Explore the beauty of our natural world through photographs of forests, oceans, wildlife, and community action. Each image tells a story about the ecosystems that sustain life—and why they deserve our care.</p>
+<section class="gallery" id="gallery">
+<article class="card"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85" alt="Sunlight filtering through a lush green forest" loading="lazy"><div class="date">FORESTS AND BIODIVERSITY</div><h2>Forests: Homes for Life</h2><p>Forests provide shelter for countless plants, animals, and microorganisms. They also store carbon, protect soil, help regulate the water cycle, and support community livelihoods. Protecting existing forests is essential for biodiversity and a healthier climate.</p></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85" alt="Ocean waves moving across a blue sea" loading="lazy"><div class="date">OCEANS AND COASTAL ECOSYSTEMS</div><h2>Healthy Oceans, Healthy Planet</h2><p>Oceans help regulate Earth's climate and support a remarkable variety of life. Marine ecosystems provide food, jobs, and protection for coastal communities. Reducing plastic waste, preventing pollution, and respecting marine habitats help keep our seas healthy.</p></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85" alt="Wild deer standing in a green natural habitat" loading="lazy"><div class="date">WILDLIFE CONSERVATION</div><h2>Every Species Has a Role</h2><p>Wild animals are part of interconnected food webs and ecosystems. Some pollinate plants, others disperse seeds, and many help maintain ecological balance. Protecting wildlife means protecting the habitats they need to feed, breed, and survive.</p></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85" alt="Tall trees and green foliage in a woodland" loading="lazy"><div class="date">NATURE AND CLIMATE</div><h2>The Value of Green Spaces</h2><p>Trees and green spaces provide shade, cool surrounding areas, absorb carbon dioxide, and offer places for people to connect with nature. Caring for parks, forests, and native vegetation benefits both people and wildlife.</p></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=85" alt="Colorful recycling bins for sorting waste" loading="lazy"><div class="date">WASTE REDUCTION</div><h2>Make Waste Matter Less</h2><p>Waste segregation helps keep recyclable materials in use and reduces rubbish sent to disposal sites. Choose reusable items, avoid unnecessary packaging, recycle correctly, and dispose of hazardous waste through proper local collection programs.</p></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" alt="Mountain landscape with natural vegetation under a wide sky" loading="lazy"><div class="date">LANDSCAPES AND CONSERVATION</div><h2>Protect the Places That Sustain Us</h2><p>Mountains, rivers, wetlands, grasslands, and coastal areas each provide important services to nature and people. Responsible land use and conservation help protect clean water, fertile soil, habitats, and the natural beauty future generations deserve.</p></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=85" alt="Misty green hills and mountain landscape" loading="lazy"><div class="date">ENVIRONMENTAL AWARENESS</div><h2>Nature Is Worth Protecting</h2><p>Spending time in natural places can remind us how closely our lives are connected to the environment. Learn about local environmental issues, support science-based conservation, and encourage others to care for the places we all share.</p></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=85" alt="Fresh green leaves illuminated by natural light" loading="lazy"><div class="date">EVERYDAY ACTIONS</div><h2>Small Choices, Positive Impact</h2><p>Saving water and electricity, bringing reusable bags, planting suitable native species, and keeping surroundings clean are practical ways to reduce our environmental footprint. When many people take responsible steps, their combined efforts can make a meaningful difference.</p></article>
+</section>
+<section class="card" style="margin-top:30px"><h2>Be Part of the Change</h2><p>Photographs can inspire appreciation, but meaningful conservation also requires action. Start with one habit you can practice consistently, learn about environmental concerns in your community, and work with others on solutions appropriate for your local environment.</p><p><strong>Explore. Learn. Protect Our Planet.</strong></p></section>
+</main>
 <footer><p>© 2026 The Melting Point. All rights reserved.</p><p><a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact</a></p><p><a class="admin-upload" href="https://app.pagescms.org/github/Sherish08/my-video-hub/main" target="_blank" rel="noopener">Admin: Upload Content</a></p></footer>
-<script>
-(async function(){
- const target=document.getElementById("gallery");
- function field(meta,name){
-  const lines=meta.split(/\r?\n/);const i=lines.findIndex(x=>x.startsWith(name+":"));if(i<0)return "";
-  const first=lines[i].slice(name.length+1).trim();
-  if(first&&first!==">"&&first!==">-"&&first!=="|")return first.replace(/^["']|["']$/g,"");
-  const parts=[];for(let j=i+1;j<lines.length&&/^\s+/.test(lines[j]);j++)parts.push(lines[j].trim());return parts.join(" ");
- }
- try{
-  const tr=await fetch("https://api.github.com/repos/Sherish08/my-video-hub/git/trees/main?recursive=1");if(!tr.ok)throw Error("Could not load gallery list");
-  const tree=await tr.json();const files=(tree.tree||[]).filter(x=>x.type==="blob"&&x.path.startsWith("content/gallery/")&&x.path.endsWith(".md")).sort((a,b)=>b.path.localeCompare(a.path));
-  if(!files.length){target.textContent="No photos have been added yet.";return;}
-  target.replaceChildren();
-  for(const file of files){
-   const res=await fetch("https://raw.githubusercontent.com/Sherish08/my-video-hub/main/"+file.path);if(!res.ok)continue;
-   const raw=await res.text();const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);if(!m)continue;
-   const meta=m[1],title=field(meta,"title")||"Environmental photo",date=field(meta,"date"),description=field(meta,"description"),image=field(meta,"image");
-   if(!image)continue;
-   const card=document.createElement("article");card.className="card";const img=document.createElement("img");img.src=image;img.alt=title;img.loading="lazy";
-   const heading=document.createElement("h2");heading.textContent=title;const dateEl=document.createElement("div");dateEl.className="date";dateEl.textContent=date;
-   const p=document.createElement("p");p.textContent=description;card.append(img,dateEl,heading,p);target.appendChild(card);
-  }
-  if(!target.children.length)target.textContent="Photos could not be loaded. Please check the image entries in Pages CMS.";
- }catch(e){target.textContent="The photo gallery is temporarily unavailable. Please try again later.";}
-})();
-</script>
+
 
 <script>
 async function sharePage(){const shareData={title:document.title,text:"Explore environmental content from The Melting Point.",url:window.location.href};try{if(navigator.share){await navigator.share(shareData);}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(shareData.url);alert("Page link copied. You can now paste and share it.");}else{window.prompt("Copy this link to share:",shareData.url);}}catch(error){if(error&&error.name!=="AbortError")alert("Sharing is unavailable on this device. You can copy the page address from your browser.");}}
