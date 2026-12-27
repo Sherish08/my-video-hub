@@ -20,10 +20,10 @@ main{max-width:900px;margin:35px auto;padding:28px 22px;background:rgba(10,20,40
 <script>
 (async function(){
  const title=document.getElementById("articleTitle"),date=document.getElementById("articleDate"),body=document.getElementById("articleBody");
- function field(meta,name){const lines=meta.split(/\r?\n/);const i=lines.findIndex(x=>x.startsWith(name+":"));if(i<0)return "";const first=lines[i].slice(name.length+1).trim();if(first&&first!==">"&&first!==">-"&&first!=="|")return first.replace(/^["']|["']$/g,"");const out=[];for(let j=i+1;j<lines.length&&/^\s+/.test(lines[j]);j++)out.push(lines[j].trim());return out.join(" ");}
+ function field(meta,name){const lines=meta.split(/\r?\n/);const i=lines.findIndex(x=>x.startsWith(name+":"));if(i<0)return "";const first=lines[i].slice(name.length+1).trim();if(first&&first!==">"&&first!==">-"&&first!=="|")return first.replace(/^["']|["']$/g,"");const out=[];for(let j=i+1;j<lines.length&&(lines[j].trim()===""||/^\s+/.test(lines[j]));j++)out.push(lines[j].replace(/^\s{2}/,""));return out.join("\n").trim();}
  try{
   const file=new URLSearchParams(location.search).get("file")||"";
-  if(!/^content\/articles\/[a-zA-Z0-9._-]+\.md$/.test(file))throw Error("Invalid article path");
+  if(!/^content\/(articles|updates)\/[a-zA-Z0-9._-]+\.md$/.test(file))throw Error("Invalid article path");
   const res=await fetch("https://raw.githubusercontent.com/Sherish08/my-video-hub/main/"+file);if(!res.ok)throw Error("Article not found");
   const raw=await res.text();const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);if(!m)throw Error("Invalid article format");
   const meta=m[1],content=field(meta,"body")||m[2].trim();const isUpdate=file.startsWith("content/updates/");title.textContent=field(meta,"title")||"Environmental article";date.textContent=field(meta,"date");const back=document.getElementById("backLink");back.href=isUpdate?"updates.html":"articles.html";back.textContent=isUpdate?"← Back to Environmental Updates":"← Back to Articles";
